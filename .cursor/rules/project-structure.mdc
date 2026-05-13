@@ -1,0 +1,19 @@
+---
+description: Project structure and build conventions
+alwaysApply: true
+---
+
+# Project Structure
+
+```
+Sources/           → all Swift source files (flat, no subdirectories)
+Sources/Info.plist → app bundle metadata (LSUIElement, usage descriptions)
+entitlements.plist → signing entitlements (audio-input)
+Package.swift      → SPM manifest
+Makefile           → build / run / install / clean
+```
+
+- Build with `make build`; produces `.build/VoiceInput.app`
+- The app runs as a menu-bar-only agent (`LSUIElement = true`)
+- New source files go in `Sources/` and are auto-discovered by SPM
+- Keep `Info.plist` excluded from the SPM target (handled by Makefile)

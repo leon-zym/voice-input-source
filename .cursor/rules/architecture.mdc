@@ -1,0 +1,25 @@
+---
+description: App architecture and module responsibilities
+alwaysApply: true
+---
+
+# Architecture
+
+Single-process menu-bar app. Key components:
+
+| Module | Responsibility |
+|--------|---------------|
+| `AppDelegate` | Menu bar, lifecycle, coordinates recording flow |
+| `FnKeyMonitor` | CGEvent tap for global Fn key press/release |
+| `AudioRecorder` | AVAudioEngine, single tap feeds both RMS meter and speech |
+| `SpeechEngine` | SFSpeechRecognizer streaming recognition |
+| `HUDPanelController` | Manages the floating capsule panel lifecycle |
+| `HUDContentView` | NSVisualEffectView capsule layout |
+| `WaveformView` | CVDisplayLink-driven 5-bar waveform |
+| `TextInjector` | Clipboard + Cmd+V injection with CJK input method handling |
+| `LLMRefiner` | OpenAI-compatible API for post-processing transcription |
+| `LLMSettings` | UserDefaults wrapper for LLM config |
+| `LanguageManager` | UserDefaults wrapper for locale selection |
+| `SettingsWindowController` | LLM settings UI |
+
+Audio flow: `AudioRecorder` → single tap on bus 0 → buffer sent to both `SpeechEngine.appendBuffer()` and RMS level callback. Never install multiple taps on the input node.

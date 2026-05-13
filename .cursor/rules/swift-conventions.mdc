@@ -1,0 +1,16 @@
+---
+description: Swift coding conventions for VoiceInput macOS app
+globs: "**/*.swift"
+alwaysApply: false
+---
+
+# Swift Conventions
+
+- Target macOS 14+, Swift 5.9+, AppKit (not SwiftUI)
+- Use `final class` for non-inheritable types; prefer composition over inheritance
+- Mark singletons as `static let shared` with `private init()`
+- Use `[weak self]` in closures that may outlive the owner
+- Dispatch UI work to `DispatchQueue.main`; audio callbacks arrive on background threads
+- Prefer `NSPanel` with `.nonactivatingPanel` for overlays that must not steal focus
+- Use `CVDisplayLink` (not `Timer`) for frame-synced animations
+- Store user preferences in `UserDefaults` via a dedicated settings class
